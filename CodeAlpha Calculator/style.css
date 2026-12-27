@@ -1,0 +1,359 @@
+
+:root {
+    --bg: #f3f4f6;
+    --surface: rgba(255, 255, 255, 0.82);
+    --key: #f1f2f4;
+    --text: #202124;
+    --muted: #888b94;
+    --border: rgba(0, 0, 0, 0.07);
+    --accent: #5365a5;
+    --accent-soft: #e7eaf5;
+    --shadow: 0 20px 60px rgba(0,0,0,0.07);
+}
+
+body.dark {
+    --bg: #17191e;
+    --surface: rgba(36, 39, 46, 0.92);
+    --key: #30333b;
+    --text: #f1f1f2;
+    --muted: #9b9da6;
+    --border: rgba(255,255,255,0.07);
+    --accent: #aab8e8;
+    --accent-soft: #41485b;
+    --shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    transition: background .25s, color .25s;
+}
+
+button {
+    font: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 950px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.brand h1 {
+    font-size: 22px;
+    letter-spacing: -1px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 20px;
+    transition: .2s;
+}
+
+.icon-btn:hover {
+    transform: translateY(-2px);
+}
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, .8fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.calculator,
+.history-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+}
+
+.display {
+    padding: 15px 8px 27px;
+    text-align: right;
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.display-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.mode-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.expression {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+    min-height: 48px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    min-height: 35px;
+}
+
+.equals {
+    color: var(--muted);
+}
+
+.result {
+    font-size: 22px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.key {
+    min-height: 62px;
+    border-radius: 14px;
+    background: var(--key);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 500;
+    transition: background .18s, transform .18s;
+}
+
+.key:hover {
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: scale(.95);
+}
+
+.key.function {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.key.operator {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.key.equals-btn {
+    background: var(--text);
+    color: var(--bg);
+    font-size: 24px;
+}
+
+.scientific-panel {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.scientific-panel[hidden] {
+    display: none;
+}
+
+.calculator-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+.history-panel {
+    min-height: 100%;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-header h2 {
+    font-size: 19px;
+}
+
+.history-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.clear-history {
+    background: transparent;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.history-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 65px 10px;
+    color: var(--muted);
+}
+
+.empty-history span {
+    font-size: 30px;
+}
+
+.empty-history p {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.history-item {
+    padding: 17px 3px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: var(--key);
+    border-radius: 8px;
+}
+
+.history-expression {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.history-result {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.app-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 22px 12px;
+        align-items: flex-start;
+    }
+
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator, .history-panel {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .keypad {
+        gap: 7px;
+    }
+
+    .key {
+        min-height: 57px;
+        border-radius: 11px;
+    }
+
+    .history-panel {
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 360px) {
+    .key {
+        min-height: 49px;
+        font-size: 16px;
+    }
+
+    .keypad {
+        gap: 5px;
+    }
+}
